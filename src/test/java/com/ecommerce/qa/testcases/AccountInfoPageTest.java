@@ -11,6 +11,7 @@ import com.ecommerce.qa.pages.AccountInfoPage;
 import com.ecommerce.qa.pages.HomePage;
 import com.ecommerce.qa.pages.SignUpPage;
 import com.ecommerce.qa.util.DataUtil;
+import com.ecommerce.qa.util.SetupFlowUtil;
 
 public class AccountInfoPageTest extends TestBase {
 
@@ -26,11 +27,8 @@ public class AccountInfoPageTest extends TestBase {
 	@BeforeMethod
 	public void setup() {
 		Initialization();
-		homePage = new HomePage();
-		homePage.clickSignup_LoginLink();
-		signupPage = new SignUpPage();
 		email = DataUtil.generateEmail();
-		accountinfoPage = signupPage.signup(prop.getProperty("signup.username"), email);
+		accountinfoPage = new SetupFlowUtil().goToAccountInfoPage(email);
 	}
 
 	@Test

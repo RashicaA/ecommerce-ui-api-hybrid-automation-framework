@@ -88,10 +88,12 @@ public class AccountInfoPage extends TestBase {
 	}
 	
 	public String getPrefilledName() {
+		WaitUtil.waitForVisible(driver, userName);
 		return userName.getAttribute("value");
 	}
 	
 	public String getPrefilledEmail() {
+		WaitUtil.waitForVisible(driver, email);
 		return email.getAttribute("value");
 	}
 	

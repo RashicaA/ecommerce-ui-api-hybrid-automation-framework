@@ -1,6 +1,7 @@
 package com.ecommerce.qa.pages;
 
 import com.ecommerce.qa.base.TestBase;
+import com.ecommerce.qa.util.ClickUtil;
 import com.ecommerce.qa.util.WaitUtil;
 
 import org.openqa.selenium.support.FindBy;
@@ -13,7 +14,9 @@ public class AccountCreatedPage extends TestBase {
 	
 	@FindBy(css = "h2[data-qa='account-created']")
 	WebElement accountCreated;
-
+    
+	@FindBy(css = "a[data-qa='continue-button']")
+	WebElement continueBtn;
 	
 //	Initialization:
 	public AccountCreatedPage() {
@@ -25,5 +28,9 @@ public class AccountCreatedPage extends TestBase {
 		return WaitUtil.isElementVisible(driver, accountCreated);
 	}
 	
+	public HomePage clickContinue() {
+		ClickUtil.safeClick(driver, continueBtn);
+		return new HomePage();
+	}
 	
 }
