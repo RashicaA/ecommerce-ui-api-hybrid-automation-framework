@@ -3,8 +3,10 @@ package com.ecommerce.qa.pages;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.Select;
 
 import com.ecommerce.qa.base.TestBase;
+import com.ecommerce.qa.util.ClickUtil;
 import com.ecommerce.qa.util.WaitUtil;
 
 public class AccountInfoPage extends TestBase {
@@ -15,7 +17,7 @@ public class AccountInfoPage extends TestBase {
 	WebElement enterAccountInfoHeading;
 
 	@FindBy(id= "id_gender1")
-	WebElement firstRadiobtn;
+	WebElement titleMrRadio;
 
 	@FindBy(css= "input[data-qa='name']")
 	WebElement userName;
@@ -24,22 +26,22 @@ public class AccountInfoPage extends TestBase {
 	WebElement email;
 
 	@FindBy(id= "password")
-	WebElement pwd;
+	WebElement password;
 
 	@FindBy(id= "days")
-	WebElement day;
+	WebElement dayDropdown;
 
 	@FindBy(id= "months")
-	WebElement month;
+	WebElement monthDropdown;
 
 	@FindBy(id= "years")
-	WebElement year;
+	WebElement yearDropdown;
 
-	@FindBy(linkText= "Sign up for our newsletter!")
-	WebElement newsletterBtn;
+	@FindBy(id = "newsletter")
+	WebElement newsletterCheckbox;
 
-	@FindBy(partialLinkText= "Receive")
-	WebElement receiveOffersbtn;
+	@FindBy(id = "optin")
+	WebElement receiveOffersCheckbox;
 
 	@FindBy(id= "first_name")
 	WebElement firstName;
@@ -57,13 +59,13 @@ public class AccountInfoPage extends TestBase {
 	WebElement addressLine2;
 	
 	@FindBy(id= "country")
-	WebElement country;
+	WebElement countryName;
 
 	@FindBy(id= "state")
-	WebElement state;
+	WebElement stateName;
 	
 	@FindBy(id= "city")
-	WebElement city;
+	WebElement cityName;
 	
 	@FindBy(id= "zipcode")
 	WebElement zipcode;
@@ -83,6 +85,43 @@ public class AccountInfoPage extends TestBase {
 	
 	public boolean validEnterAccountInfoHeading() {
 		return WaitUtil.isElementVisible(driver, enterAccountInfoHeading);
+	}
+	
+	public String getPrefilledName() {
+		return userName.getAttribute("value");
+	}
+	
+	public String getPrefilledEmail() {
+		return email.getAttribute("value");
+	}
+	
+	public AccountCreatedPage fillAccountDetails(String pwd, String dayValue, String monthValue, String yearValue, String _firstname, String _lastname, String _company, String address_line1, String address_line2, String country, String state, String city, String _zipcode, String mobile_num) {
+		
+		ClickUtil.safeClick(driver, titleMrRadio);
+		password.sendKeys(pwd);
+		
+		new Select(dayDropdown).selectByValue(dayValue);
+		new Select(monthDropdown).selectByVisibleText(monthValue);
+		new Select(yearDropdown).selectByVisibleText(yearValue);
+		
+		ClickUtil.safeClick(driver, newsletterCheckbox);
+		ClickUtil.safeClick(driver, receiveOffersCheckbox);
+		
+		firstName.sendKeys(_firstname);
+		lastName.sendKeys(_lastname);
+		company.sendKeys(_company);
+		addressLine1.sendKeys(address_line1);
+		addressLine2.sendKeys(address_line2);
+		
+		new Select(countryName).selectByVisibleText(country);
+		stateName.sendKeys(state);
+		cityName.sendKeys(city);
+		zipcode.sendKeys(_zipcode);
+		mobileNumber.sendKeys(mobile_num);
+		
+		ClickUtil.safeClick(driver, createAccountBtn);
+		return new AccountCreatedPage();
+		
 	}
 	
 	

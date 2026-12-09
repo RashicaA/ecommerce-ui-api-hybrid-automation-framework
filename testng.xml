@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="EcommerceSuite">
+  <test name="Regression">
+    <classes>
+      <class name="com.ecommerce.qa.testcases.HomePageTest"/>
+      <class name="com.ecommerce.qa.testcases.LoginPageTest"/>
+      <class name="com.ecommerce.qa.testcases.SignUpPageTest"/>
+      <class name="com.ecommerce.qa.testcases.AccountInfoPageTest"/>
+    </classes>
+  </test>
+</suite>
