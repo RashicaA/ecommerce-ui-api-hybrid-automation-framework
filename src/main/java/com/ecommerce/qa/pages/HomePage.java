@@ -45,6 +45,9 @@ public class HomePage extends TestBase {
 	@FindBy(id = "scrollUp")
 	WebElement scrollUpArrow;
 	
+	@FindBy(xpath = "//a[contains(.,'Logged in as')]/b")
+	WebElement loggedInUsername;
+	
 	@FindBy(css = "a[href='/logout']")
 	WebElement logout;
 
@@ -65,7 +68,7 @@ public class HomePage extends TestBase {
 	public String validHomePageUrl() {
 		return driver.getCurrentUrl();
 	}
-
+	
 	public void clickSignup_LoginLink() {
 		WaitUtil.waitForClickable(driver, signUp_LoginNavLink);
 		signUp_LoginNavLink.click();
@@ -125,6 +128,11 @@ public class HomePage extends TestBase {
 
 	public boolean isDeleteAccountDisplayed() {
 		return WaitUtil.isElementVisible(driver, delete_account);
+	}
+	
+	public String getLoggedInUsername() {
+		WaitUtil.waitForVisible(driver, loggedInUsername);
+		return loggedInUsername.getText();
 	}
 
 }

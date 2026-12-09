@@ -5,6 +5,8 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 import com.ecommerce.qa.base.TestBase;
+import com.ecommerce.qa.util.ClickUtil;
+import com.ecommerce.qa.util.WaitUtil;
 
 public class LoginPage extends TestBase {
 
@@ -25,14 +27,15 @@ public class LoginPage extends TestBase {
 	}
 
 //	Actions:
-	public String validLoginPageTitle() {
+	public String getLoginPageTitle() {
 		return driver.getTitle();
 	}
 
-	public HomePage login(String mailaddress, String pwd) {
-		email.sendKeys(mailaddress);
+	public HomePage login(String emailValue, String pwd) {
+		WaitUtil.waitForVisible(driver, email);
+		email.sendKeys(emailValue);
 		password.sendKeys(pwd);
-		loginBtn.click();
+		ClickUtil.safeClick(driver, loginBtn);
 
 		return new HomePage();
 	}

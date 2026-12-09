@@ -27,19 +27,20 @@ public class LoginPageTest extends TestBase {
 		loginPage = new LoginPage();
 	}
 
-	@Test(priority = 1)
+	@Test
 	public void loginPageTitleTest() {
-		String title = loginPage.validLoginPageTitle();
+		String title = loginPage.getLoginPageTitle();
 		Assert.assertEquals(title, "Automation Exercise - Signup / Login");
 	}
 
-	@Test(priority = 2)
+	@Test
 	public void loginTest() {
 		
 		homePage = loginPage.login(prop.getProperty("login.email"), prop.getProperty("login.password"));
 
 		SoftAssert soft = new SoftAssert();
 
+		soft.assertEquals(homePage.getLoggedInUsername(), prop.getProperty("login.username"));
 		soft.assertTrue(homePage.isLogoutDisplayed(), "Logout button not displayed");
 		soft.assertTrue(homePage.isDeleteAccountDisplayed(), "Delete_Account not displayed");
 
@@ -48,7 +49,9 @@ public class LoginPageTest extends TestBase {
 
 	@AfterMethod
 	public void tearDown() {
+		if(driver!=null) {
 		driver.quit();
+		}
 	}
 
 }
