@@ -5,6 +5,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 import com.ecommerce.qa.base.TestBase;
+import com.ecommerce.qa.util.ClickUtil;
 import com.ecommerce.qa.util.ScrollUtil;
 import com.ecommerce.qa.util.WaitUtil;
 
@@ -70,9 +71,9 @@ public class HomePage extends TestBase {
 	}
 	
 	public void clickSignup_LoginLink() {
-		WaitUtil.waitForClickable(driver, signUp_LoginNavLink);
-		signUp_LoginNavLink.click();
+		ClickUtil.safeClick(driver, signUp_LoginNavLink);
 	}
+	
 
 	// isDisplayed checks: each returns true/false
 	public boolean isLogoDisplayed() {
@@ -133,6 +134,12 @@ public class HomePage extends TestBase {
 	public String getLoggedInUsername() {
 		WaitUtil.waitForVisible(driver, loggedInUsername);
 		return loggedInUsername.getText();
+	}
+	
+//	Go to ProductsPage
+	public ProductsPage clickProducts() {
+		ClickUtil.safeClick(driver, productsNavLink);
+		return new ProductsPage();
 	}
 
 }
