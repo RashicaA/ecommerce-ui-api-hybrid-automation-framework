@@ -8,6 +8,7 @@
       <class name="com.ecommerce.qa.testcases.AccountInfoPageTest"/>
       <class name="com.ecommerce.qa.testcases.AccountCreatedPageTest"/>
       <class name="com.ecommerce.qa.testcases.ProductsPageTest"/>
+      <class name="com.ecommerce.qa.testcases.ViewProductDetailsPageTest"/>
     </classes>
   </test>
 </suite>

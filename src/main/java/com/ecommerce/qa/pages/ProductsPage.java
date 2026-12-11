@@ -3,6 +3,7 @@ package com.ecommerce.qa.pages;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
@@ -69,6 +70,14 @@ public class ProductsPage extends TestBase{
 			names.add(e.getText());
 		}
 		return names;
+	}
+	
+	public ViewProductDetailsPage clickViewProduct(String searchValue) {
+			
+		WebElement viewLink = driver.findElement(By.xpath("//div[@class='features_items']//p[normalize-space()='" + searchValue + "']" + "/ancestor::div[@class='product-image-wrapper']//a[contains(@href,'/product_details')]"));
+		ClickUtil.safeClick(driver, viewLink);
+		return new ViewProductDetailsPage();
+			
 	}
 	
 	
