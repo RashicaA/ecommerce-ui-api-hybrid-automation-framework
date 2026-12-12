@@ -5,6 +5,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 import com.ecommerce.qa.base.TestBase;
+import com.ecommerce.qa.util.ClickUtil;
 import com.ecommerce.qa.util.WaitUtil;
 
 public class ViewProductDetailsPage extends TestBase{
@@ -47,6 +48,17 @@ public class ViewProductDetailsPage extends TestBase{
 	@FindBy(id = "button-review")
 	WebElement reviewSubmitBtn;
 	
+//	Added - Modal elements:
+	
+	@FindBy(xpath = "//div[@id='cartModal']//h4[normalize-space()='Added!']")
+	WebElement addedHeading;
+	
+	@FindBy(css = "button.close-modal")
+	WebElement continueShoppingBtn;
+	
+	@FindBy(css = "div.modal-content a[href='/view_cart']")
+	WebElement viewCart;
+	
 //	Initialization
 	public ViewProductDetailsPage() {
 		PageFactory.initElements(driver, this);
@@ -79,5 +91,30 @@ public class ViewProductDetailsPage extends TestBase{
 		return WaitUtil.isElementVisible(driver, brand);
 	}
 	
+//	To add required quantity
+	
+	public void setQuantity(String qty) {
+		WaitUtil.waitForVisible(driver, quantity);
+		quantity.clear();
+		quantity.sendKeys(qty);
+	}
+	
+	public void clickAddToCart() {
+		ClickUtil.safeClick(driver, addToCartBtn);
+	}
 
+//	Modal opens- Modal actions:
+	
+	public boolean isAddedModalDisplayed() {
+		return WaitUtil.isElementVisible(driver, addedHeading);
+	}
+	
+	public CartPage clickViewCart() {
+		ClickUtil.safeClick(driver, viewCart);
+		return new CartPage();
+	}
+	
+	public void clickContinueShopping() {
+		ClickUtil.safeClick(driver, continueShoppingBtn);
+	}
 }

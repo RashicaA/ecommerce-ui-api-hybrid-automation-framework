@@ -1,5 +1,6 @@
 package com.ecommerce.qa.testcases;
 
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -41,6 +42,13 @@ public class ViewProductDetailsPageTest extends TestBase{
 		soft.assertTrue(viewProductDetailsPage.isConditionDisplayed(), "Condition not displayed");
 		soft.assertTrue(viewProductDetailsPage.isBrandDisplayed(), "Brand not displayed");
 		soft.assertAll();
+	}
+	
+	@Test
+	public void addToCartTest() {
+		viewProductDetailsPage.setQuantity("2");
+		viewProductDetailsPage.clickAddToCart();
+		Assert.assertTrue(viewProductDetailsPage.isAddedModalDisplayed(), "Added Modal not displayed");
 	}
 	
 	
