@@ -12,6 +12,12 @@
       <class name="com.ecommerce.qa.testcases.AccountCreatedPageTest"/>
       <class name="com.ecommerce.qa.testcases.ProductsPageTest"/>
       <class name="com.ecommerce.qa.testcases.ViewProductDetailsPageTest"/>
+      <class name="com.ecommerce.qa.testcases.CartPageTest"/>
+      <class name="com.ecommerce.qa.testcases.CartQuantityTest"/>
+      <class name="com.ecommerce.qa.testcases.CartCheckoutTest"/>
+      <class name="com.ecommerce.qa.testcases.CheckoutPageTest"/>
+      <class name="com.ecommerce.qa.testcases.PaymentPageTest"/>
+      <class name="com.ecommerce.qa.testcases.OrderConfirmationPageTest"/>
     </classes>
   </test>
 </suite>
